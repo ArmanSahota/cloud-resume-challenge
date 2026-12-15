@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arman Sahota — cloud engineering, solutions architecture, and applied AI portfolio.">
+  <title>Arman Sahota | Cloud &amp; Solutions Architecture</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Arman Sahota home"><span class="monogram">AS</span> Arman Sahota</a>
+      <div class="nav-links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a></div>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Seattle, Washington · Cloud &amp; AI</p>
+        <h1 id="hero-title">Hi, I'm Arman.<br><span>I build cloud solutions.</span></h1>
+        <p class="intro">I'm a University of Washington graduate student with a background in solutions architecture, serverless applications, and applied AI. I enjoy designing systems that turn technical ideas into useful applications.</p>
+        <div class="actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="button secondary" href="#experience">View experience</a></div>
+      </div>
+      <aside class="profile-card" aria-label="Professional overview">
+        <span class="eyebrow">At a glance</span>
+        <dl><div><dt>Education</dt><dd>MSIM · University of Washington</dd></div><div><dt>Background</dt><dd>B.S. Cloud Computing · AWS</dd></div><div><dt>Focus</dt><dd>Cloud architecture &amp; applied AI</dd></div><div><dt>Credentials</dt><dd>3 AWS Associate certifications</dd></div></dl>
+      </aside>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="projects-title">Featured projects</h2></div><p>Architecture, implementation, and the problems behind each system.</p></div>
+      <div class="project-grid">
+        <article class="project featured">
+          <div class="project-visual" aria-label="Planned architecture: browser, WebSocket API, Lambda, DynamoDB, and stream-triggered broadcast" role="img">
+            <div class="diagram-label">EVENT-DRIVEN ARCHITECTURE · PLANNED</div>
+            <div class="diagram-row"><span>Browser</span><b>→</b><span>API Gateway</span><b>→</b><span>Lambda</span></div>
+            <div class="diagram-row"><span>DynamoDB</span><b>→</b><span>Streams</span><b>→</b><span>Broadcast</span></div>
+            <div class="diagram-label">↳ LIVE UPDATES TO CONNECTED BROWSERS</div>
+          </div>
+          <div class="project-body"><div class="project-meta"><span>Personal project</span><span class="status">In development</span></div><h3>AWS Cloud Resume Challenge</h3><p>This portfolio doubles as a cloud engineering project. I'm building a serverless website with a real-time page-view counter, event-driven updates, and automated deployments.</p><div class="tags"><span>API Gateway</span><span>Lambda</span><span>DynamoDB Streams</span><span>CloudFront</span></div><details><summary>Architecture &amp; implementation</summary><p>Planned: host the static site in a private S3 bucket behind CloudFront, register WebSocket connections, update a DynamoDB counter atomically, and broadcast changes through a stream-triggered Lambda. Infrastructure as Code and CI/CD will follow.</p></details></div>
+        </article>
+        <article class="project"><div class="project-visual assistant-visual" aria-hidden="true"><div class="diagram-label">REAL-TIME AI APPLICATION</div><div class="diagram-row"><span>Electron</span><b>↔</b><span>WebSocket</span></div><div class="diagram-row"><span>Lambda</span><b>→</b><span>Bedrock</span></div></div><div class="project-body"><div class="project-meta"><span>Milvian Group · Internship</span></div><h3>Live2D AI Desktop Assistant</h3><p>Worked on a desktop AI assistant that connects an animated interface to cloud-based AI services through real-time APIs.</p><div class="tags"><span>Electron</span><span>Live2D</span><span>WebSockets</span><span>Bedrock</span></div><details><summary>Architecture &amp; contribution</summary><p>Contributed to a serverless backend using API Gateway, Lambda, DynamoDB, S3, and Amazon Bedrock knowledge bases to support real-time interaction and retrieval.</p></details></div></article>
+        <article class="project"><div class="project-visual workflow-visual" aria-hidden="true"><div class="diagram-label">AGENT-BASED WORKFLOW</div><div class="diagram-row"><span>Data sources</span><b>→</b><span>Agents</span></div><div class="diagram-row"><span>Analysis</span><b>→</b><span>Review</span></div></div><div class="project-body"><div class="project-meta"><span>Milvian Group · Internship</span></div><h3>Financial Workflow Analyzer</h3><p>Worked on an AI-assisted workflow that connects external information sources with agent-based analysis and reporting.</p><div class="tags"><span>Python</span><span>LangGraph</span><span>Bedrock</span><span>OAuth 2.0</span></div><details><summary>Architecture &amp; contribution</summary><p>Contributed to agent workflows and external application integrations, including document and email sources, to support financial analysis and reporting.</p></details></div></article>
+      </div>
+    </section>
+    <section class="section" id="experience"><div class="section-heading"><div><p class="eyebrow">02 / Career</p><h2>Professional experience</h2></div></div>
+      <div class="timeline">
+        <article class="job"><div><p class="eyebrow">Milvian Group</p><h3>Solutions Architect Intern</h3><p class="muted">Started April 2025</p></div><ul><li>Designed serverless architectures using AWS Lambda, API Gateway, DynamoDB, and S3.</li><li>Worked on generative AI applications, retrieval-augmented generation, and agent workflows.</li><li>Created technical documentation for integrations and employee onboarding.</li></ul></article>
+        <article class="job"><div><p class="eyebrow">Mercor · Contract</p><h3>Senior Domain Expert</h3><p class="muted">Started May 2026</p></div><ul><li>Reviewed AI-generated deliverables for quality and accuracy.</li></ul></article>
+        <article class="job"><div><p class="eyebrow">Discount Tire</p><h3>Service Coordinator / Tire Service Technician</h3><p class="muted">July 2023 – April 2025</p></div><ul><li>Coordinated service operations and supported technician training.</li><li>Helped improve team efficiency and service workflow.</li></ul></article>
+      </div>
+    </section>
+    <section class="section" id="education"><div class="section-heading"><div><p class="eyebrow">03 / Education</p><h2>Academic background</h2></div></div><div class="education-grid"><article class="small-card"><p class="eyebrow">Expected June 2028</p><h3>University of Washington</h3><p>M.S. Information Management</p></article><article class="small-card"><p class="eyebrow">September 2025</p><h3>Western Governors University</h3><p>B.S. Cloud Computing · AWS Track</p></article><article class="small-card"><p class="eyebrow">March 2024</p><h3>Renton Technical College</h3><p>A.A.S.-T Computer Science</p></article></div></section>
+    <section class="section" id="certifications"><div class="section-heading"><div><p class="eyebrow">04 / Credentials</p><h2>Certifications &amp; skills</h2></div></div><div class="credentials-grid"><article class="small-card"><h3>Amazon Web Services</h3><ul><li>Solutions Architect – Associate</li><li>Developer – Associate</li><li>SysOps Administrator – Associate</li></ul></article><article class="small-card"><h3>Additional certifications</h3><ul><li>CompTIA Security+, Network+, Cloud+, Project+, A+</li><li>Microsoft Azure Fundamentals</li><li>LPI Linux Essentials</li></ul></article><article class="small-card skills" id="skills"><h3>Technical toolkit</h3><div class="tags"><span>AWS</span><span>Azure</span><span>Python</span><span>JavaScript</span><span>SQL</span><span>Docker</span><span>GitHub Actions</span><span>AWS SAM</span><span>CloudFormation</span><span>LangChain</span><span>LangGraph</span><span>RAG</span></div></article></div></section>
+  </main>
+  <footer class="container footer"><div><strong>Arman Sahota</strong><p>Cloud architecture · Seattle, WA</p><small>© 2026 Arman Sahota</small><!-- Add verified LinkedIn, GitHub and resume links before publishing. --></div><div class="live-counter"><p class="eyebrow">Live website statistics</p><div class="counter-value"><span id="visitor-count" aria-live="polite">—</span><span>page views</span></div><p class="connection"><span class="dot"></span><span id="connection-status" role="status">Not connected</span></p></div></footer>
+</body>
+</html>
