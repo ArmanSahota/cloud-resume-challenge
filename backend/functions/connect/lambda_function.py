@@ -17,7 +17,8 @@ def lambda_handler(event, context):
     table.put_item(
         Item={
             "connectionId": connection_id,
-            "expiresAt": expires_at
+            "expiresAt": expires_at,
+            "ready": False
         }
     )
 

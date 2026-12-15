@@ -6,22 +6,51 @@ import boto3
 from boto3.dynamodb.conditions import Attr
 
 dynamodb = boto3.resource("dynamodb")
-table = dynamodb.Table(os.environ["CONNECTIONS_TABLE"])
+
+connections_table = dynamodb.Table(
+    os.environ["CONNECTIONS_TABLE"]
+)
+
+visitors_table = dynamodb.Table(
+    os.environ["VISITORS_TABLE"]
+)
 
 COUNTER_ID = os.environ.get("COUNTER_ID", "resume")
 
+client = boto3.client(
+    "apigatewaymanagementapi",
+    endpoint_url=os.environ["WEBSOCKET_ENDPOINT"]
+)
 
-def get_connections():
+
+def get_visitor_count():
+    response = visitors_table.get_item(
+        Key={"id": COUNTER_ID},
+        ConsistentRead=True
+    )
+
+    return int(
+        response.get("Item", {}).get("count", 0)
+    )
+
+
+def get_active_connections():
+    connections = []
+
     scan_params = {
-        "FilterExpression": Attr("expiresAt").gt(
-            int(time.time())
-        )
+        "FilterExpression": (
+            Attr("ready").eq(True) &
+            Attr("expiresAt").gt(int(time.time()))
+        ),
+        "ConsistentRead": True
     }
 
     while True:
-        response = table.scan(**scan_params)
+        response = connections_table.scan(**scan_params)
 
-        yield from response.get("Items", [])
+        connections.extend(
+            response.get("Items", [])
+        )
 
         if "LastEvaluatedKey" not in response:
             break
@@ -30,23 +59,26 @@ def get_connections():
             response["LastEvaluatedKey"]
         )
 
+    return connections
 
-def broadcast_count(count):
-    endpoint = os.environ["WEBSOCKET_ENDPOINT"]
 
-    client = boto3.client(
-        "apigatewaymanagementapi",
-        endpoint_url=endpoint
-    )
+def broadcast_statistics():
+    timestamp = time.time_ns() // 1_000_000
+
+    visitor_count = get_visitor_count()
+    connections = get_active_connections()
+    active_count = len(connections)
 
     message = json.dumps({
         "type": "visitorCount",
-        "count": count
+        "count": visitor_count,
+        "activeConnections": active_count,
+        "timestamp": timestamp
     }).encode("utf-8")
 
     sent = 0
 
-    for connection in get_connections():
+    for connection in connections:
         connection_id = connection["connectionId"]
 
         try:
@@ -58,7 +90,7 @@ def broadcast_count(count):
             sent += 1
 
         except client.exceptions.GoneException:
-            table.delete_item(
+            connections_table.delete_item(
                 Key={"connectionId": connection_id}
             )
 
@@ -67,38 +99,24 @@ def broadcast_count(count):
                 f"{connection_id}"
             )
 
-    return sent
-
-
-def lambda_handler(event, context):
-    counts = []
-
-    for record in event.get("Records", []):
-        if record.get("eventName") not in (
-            "INSERT", "MODIFY"
-        ):
-            continue
-
-        image = record["dynamodb"].get("NewImage", {})
-
-        if image.get("id", {}).get("S") != COUNTER_ID:
-            continue
-
-        if "count" in image:
-            counts.append(int(image["count"]["N"]))
-
-    if not counts:
-        return {"messagesSent": 0}
-
-    latest_count = max(counts)
-    sent = broadcast_count(latest_count)
-
     print(
-        f"Broadcast count {latest_count} "
-        f"to {sent} connections"
+        f"Page views: {visitor_count}, "
+        f"Active connections: {active_count}, "
+        f"Messages sent: {sent}"
     )
 
     return {
-        "count": latest_count,
+        "count": visitor_count,
+        "activeConnections": active_count,
         "messagesSent": sent
     }
+
+
+def lambda_handler(event, context):
+    for record in event.get("Records", []):
+        if record.get("eventName") in (
+            "INSERT", "MODIFY", "REMOVE"
+        ):
+            return broadcast_statistics()
+
+    return {"messagesSent": 0}
