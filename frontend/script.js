@@ -16,7 +16,7 @@ const dot = document.querySelector(".connection .dot");
 // WebSocket state
 
 let socket;
-let pageViewSent = false;
+let pageViewSent = sessionStorage.getItem("pageViewSent") === "true";
 let latestCount = -1;
 let latestTimestamp = -1;
 let reconnectDelay = 1000;
@@ -50,7 +50,7 @@ function connect() {
 
         reconnectDelay = 1000;
 
-        // Register one page view per page load
+        // Register one page view per browser tab session
 
         if (!pageViewSent) {
 
@@ -59,6 +59,7 @@ function connect() {
             }));
 
             pageViewSent = true;
+            sessionStorage.setItem("pageViewSent", "true");
 
         } else {
 
