@@ -1,8 +1,5 @@
 
-# Retrieve information about our existing WebSocket API
-data "aws_apigatewayv2_api" "websocket" {
-  api_id = "fzjomrzhgk"
-}
+
 
 # Customer-managed permissions policy
 resource "aws_iam_policy" "visitors" {
@@ -247,9 +244,8 @@ resource "aws_iam_policy" "broadcast" {
         ]
 
         Resource = [
-          "${data.aws_apigatewayv2_api.websocket.execution_arn}/prod/POST/@connections",
-          "${data.aws_apigatewayv2_api.websocket.execution_arn}/prod/POST/@connections/*"
-        ]
+          "${aws_apigatewayv2_stage.production.execution_arn}/POST/@connections",
+        "${aws_apigatewayv2_stage.production.execution_arn}/POST/@connections/*"]
       }
 
     ]
