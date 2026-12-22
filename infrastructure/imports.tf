@@ -215,3 +215,49 @@ import {
   to = aws_lambda_permission.default
   id = "cloud-resume-visitor/afdb47f4-942f-54e7-a400-ec9c9bb6c354"
 }
+# Website bucket
+import {
+  to = aws_s3_bucket.website
+  id = "arman-cloud-resume-prod"
+}
+
+# Public access block
+import {
+  to = aws_s3_bucket_public_access_block.website
+  id = "arman-cloud-resume-prod"
+}
+
+# Ownership controls
+import {
+  to = aws_s3_bucket_ownership_controls.website
+  id = "arman-cloud-resume-prod"
+}
+
+# Bucket versioning
+import {
+  to = aws_s3_bucket_versioning.website
+  id = "arman-cloud-resume-prod"
+}
+
+# Bucket encryption
+import {
+  to = aws_s3_bucket_server_side_encryption_configuration.website
+  id = "arman-cloud-resume-prod"
+}
+# CloudFront Origin Access Control
+import {
+  to = aws_cloudfront_origin_access_control.website
+  id = "E3D6GF3AQDO9OZ"
+}
+
+# CloudFront distribution
+import {
+  to = aws_cloudfront_distribution.website
+  id = "E2SEWS51WXHKL"
+}
+
+# S3 bucket policy
+import {
+  to = aws_s3_bucket_policy.website
+  id = "arman-cloud-resume-prod"
+}
