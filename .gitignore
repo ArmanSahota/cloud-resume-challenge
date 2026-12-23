@@ -11,6 +11,8 @@ __pycache__/
 *.tfvars
 *.tfplan
 crash.log
+*.tfvars.json
+crash.*.log
 
 # Environment variables and credentials
 .env

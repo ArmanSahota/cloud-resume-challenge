@@ -261,3 +261,90 @@ import {
   to = aws_s3_bucket_policy.website
   id = "arman-cloud-resume-prod"
 }
+
+import {
+  to = aws_cloudwatch_log_group.visitor
+  id = "/aws/lambda/cloud-resume-visitor"
+}
+
+import {
+  to = aws_cloudwatch_log_group.connect
+  id = "/aws/lambda/cloud-resume-connect"
+}
+
+import {
+  to = aws_cloudwatch_log_group.disconnect
+  id = "/aws/lambda/cloud-resume-disconnect"
+}
+
+import {
+  to = aws_cloudwatch_log_group.broadcast
+  id = "/aws/lambda/cloud-resume-broadcast"
+}
+
+import {
+  to = aws_sns_topic.alerts
+  id = "arn:aws:sns:us-west-2:637088271125:cloud-resume-alerts"
+}
+
+# API Gateway alarms
+
+import {
+  to = aws_cloudwatch_metric_alarm.api_execution_errors
+  id = "cloud-resume-api-execution-errors"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.api_integration_errors
+  id = "cloud-resume-api-integration-errors"
+}
+
+# Lambda alarms
+
+import {
+  to = aws_cloudwatch_metric_alarm.broadcast_errors
+  id = "cloud-resume-broadcast-errors"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.connect_errors
+  id = "cloud-resume-connect-errors"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.disconnect_errors
+  id = "cloud-resume-disconnect-errors"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.visitor_errors
+  id = "cloud-resume-visitor-errors"
+}
+
+# DynamoDB alarms
+
+import {
+  to = aws_cloudwatch_metric_alarm.connections_read_throttles
+  id = "cloud-resume-connections-read-throttles"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.connections_write_throttles
+  id = "cloud-resume-connections-write-throttles"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.visitors_read_throttles
+  id = "cloud-resume-visitors-read-throttles"
+}
+
+import {
+  to = aws_cloudwatch_metric_alarm.visitors_write_throttles
+  id = "cloud-resume-visitors-write-throttles"
+}
+
+# AWS Budget
+import {
+  to = aws_budgets_budget.cloud_resume
+  id = "637088271125:cloud-resume-monthly-budget"
+}
