@@ -37,3 +37,46 @@ jobs:
 
       - name: Run unit tests
         run: python -m pytest backend/tests/ -v
+
+  deploy_frontend:
+    name: Deploy frontend
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    concurrency:
+      group: cloud-resume-frontend-production
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::637088271125:role/cloud-resume-github-deployment-role
+          aws-region: us-west-2
+
+      - name: Deploy frontend to S3
+        run: |
+          aws s3 sync frontend/ s3://arman-cloud-resume-prod/ --no-progress
+
+      - name: Invalidate CloudFront cache
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation \
+            --distribution-id E2SEWS51WXHKL \
+            --paths "/*" \
+            --query "Invalidation.Id" \
+            --output text)
+
+          aws cloudfront wait invalidation-completed \
+            --distribution-id E2SEWS51WXHKL \
+            --id "$INVALIDATION_ID"
