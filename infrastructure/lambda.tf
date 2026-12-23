@@ -18,6 +18,13 @@ resource "aws_lambda_function" "disconnect" {
   filename     = "${path.module}/disconnect.zip"
   code_sha256  = filebase64sha256("${path.module}/disconnect.zip")
 
+  # Application code deployments are managed by GitHub Actions
+  lifecycle {
+    ignore_changes = [
+      code_sha256
+    ]
+  }
+
   environment {
     variables = {
       CONNECTIONS_TABLE = aws_dynamodb_table.connections.name
@@ -50,6 +57,13 @@ resource "aws_lambda_function" "visitor" {
   package_type = "Zip"
   filename     = "${path.module}/visitor.zip"
   code_sha256  = filebase64sha256("${path.module}/visitor.zip")
+
+  # Application code deployments are managed by GitHub Actions
+  lifecycle {
+    ignore_changes = [
+      code_sha256
+    ]
+  }
 
   environment {
     variables = {
@@ -85,6 +99,13 @@ resource "aws_lambda_function" "broadcast" {
   package_type = "Zip"
   filename     = "${path.module}/broadcast.zip"
   code_sha256  = filebase64sha256("${path.module}/broadcast.zip")
+
+  # Application code deployments are managed by GitHub Actions
+  lifecycle {
+    ignore_changes = [
+      code_sha256
+    ]
+  }
 
   environment {
     variables = {
@@ -122,6 +143,13 @@ resource "aws_lambda_function" "connect" {
   package_type = "Zip"
   filename     = "${path.module}/connect.zip"
   code_sha256  = filebase64sha256("${path.module}/connect.zip")
+
+  # Application code deployments are managed by GitHub Actions
+  lifecycle {
+    ignore_changes = [
+      code_sha256
+    ]
+  }
 
   environment {
     variables = {
