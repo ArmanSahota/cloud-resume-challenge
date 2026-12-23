@@ -1,498 +1,235 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Arman Sahota — cloud engineering, solutions architecture, and applied AI portfolio.">
-    <title>Arman Sahota | Cloud &amp; Solutions Architecture</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141b">
+  <meta name="description" content="Arman Sahota — cloud architecture, serverless engineering, and applied AI projects.">
+  <link rel="icon" href="as.svg">
+  <meta name="portfolio-release" content="atlas-02">
+  <title>Arman Sahota | Cloud &amp; Solutions Architecture</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="ui.js" defer></script>
+<script src="explore.js" defer></script>
 </head>
-
 <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <nav class="container nav" aria-label="Main navigation">
-            <a class="brand" href="#top" aria-label="Arman Sahota home">
-                <span class="monogram">AS</span>
-                Arman Sahota
-            </a>
-
-            <div class="nav-links">
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="#certifications">Certifications</a>
-            </div>
-        </nav>
-    </header>
-
-    <main id="main" class="container">
-
-        <!-- Introduction -->
-        <section class="hero" id="top" aria-labelledby="hero-title">
-            <div>
-                <p class="eyebrow">Seattle, Washington · Cloud &amp; AI</p>
-
-                <h1 id="hero-title">
-                    Hi, I'm Arman.<br>
-                    <span>I build cloud solutions.</span>
-                </h1>
-
-                <p class="intro">
-                    I'm a University of Washington graduate student with a
-                    background in solutions architecture, serverless applications,
-                    and applied AI. I enjoy designing systems that turn technical
-                    ideas into useful applications.
-                </p>
-
-                <div class="actions">
-                    <a class="button primary" href="#projects">
-                        Explore my work
-                        <span aria-hidden="true">↗</span>
-                    </a>
-
-                    <a class="button secondary" href="#experience">
-                        View experience
-                    </a>
-                </div>
-            </div>
-
-            <aside class="profile-card" aria-label="Professional overview">
-                <span class="eyebrow">At a glance</span>
-
-                <dl>
-                    <div>
-                        <dt>Education</dt>
-                        <dd>MSIM · University of Washington</dd>
-                    </div>
-
-                    <div>
-                        <dt>Background</dt>
-                        <dd>B.S. Cloud Computing · AWS</dd>
-                    </div>
-
-                    <div>
-                        <dt>Focus</dt>
-                        <dd>Cloud architecture &amp; applied AI</dd>
-                    </div>
-
-                    <div>
-                        <dt>Credentials</dt>
-                        <dd>3 AWS Associate certifications</dd>
-                    </div>
-                </dl>
-            </aside>
-        </section>
-
-        <!-- Featured Projects -->
-        <section class="section" id="projects" aria-labelledby="projects-title">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">01 / Selected work</p>
-                    <h2 id="projects-title">Featured projects</h2>
-                </div>
-
-                <p>
-                    Architecture, implementation, and the problems behind each system.
-                </p>
-            </div>
-
-            <div class="project-grid">
-
-                <!-- Cloud Resume Challenge -->
-                <article class="project featured">
-
-                    <div class="project-visual"
-                         aria-label="Event-driven architecture: browser, WebSocket API, Lambda, DynamoDB, and stream-triggered broadcast"
-                         role="img">
-
-                        <div class="diagram-label">
-                            EVENT-DRIVEN ARCHITECTURE
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>Browser</span>
-                            <b>→</b>
-                            <span>API Gateway</span>
-                            <b>→</b>
-                            <span>Lambda</span>
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>DynamoDB</span>
-                            <b>→</b>
-                            <span>Streams</span>
-                            <b>→</b>
-                            <span>Broadcast</span>
-                        </div>
-
-                        <div class="diagram-label">
-                            ↳ LIVE UPDATES TO CONNECTED BROWSERS
-                        </div>
-                    </div>
-
-                    <div class="project-body">
-
-                        <div class="project-meta">
-                            <span>Personal project</span>
-                            <span class="status">In development</span>
-                        </div>
-
-                        <h3>AWS Cloud Resume Challenge</h3>
-
-                        <p>
-                            This portfolio doubles as a cloud engineering project.
-                            The serverless website uses real-time page-view and
-                            active connection counters with event-driven updates.
-                            Automated deployments are in development.
-                        </p>
-
-                        <div class="tags">
-                            <span>API Gateway</span>
-                            <span>Lambda</span>
-                            <span>DynamoDB Streams</span>
-                            <span>CloudFront</span>
-                        </div>
-
-                        <details>
-                            <summary>Architecture &amp; implementation</summary>
-
-                            <p>
-                                The static site is hosted in a private S3 bucket
-                                behind CloudFront. Lambda registers WebSocket
-                                connections, updates a DynamoDB page-view counter
-                                atomically, and broadcasts both statistics using
-                                DynamoDB Streams. Infrastructure as Code and CI/CD
-                                will follow.
-                            </p>
-                        </details>
-
-                    </div>
-                </article>
-
-                <!-- Live2D AI Desktop Assistant -->
-                <article class="project">
-
-                    <div class="project-visual assistant-visual" aria-hidden="true">
-
-                        <div class="diagram-label">
-                            REAL-TIME AI APPLICATION
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>Electron</span>
-                            <b>↔</b>
-                            <span>WebSocket</span>
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>Lambda</span>
-                            <b>→</b>
-                            <span>Bedrock</span>
-                        </div>
-
-                    </div>
-
-                    <div class="project-body">
-
-                        <div class="project-meta">
-                            <span>Milvian Group · Internship</span>
-                        </div>
-
-                        <h3>Live2D AI Desktop Assistant</h3>
-
-                        <p>
-                            Worked on a desktop AI assistant that connects an
-                            animated interface to cloud-based AI services through
-                            real-time APIs.
-                        </p>
-
-                        <div class="tags">
-                            <span>Electron</span>
-                            <span>Live2D</span>
-                            <span>WebSockets</span>
-                            <span>Bedrock</span>
-                        </div>
-
-                        <details>
-                            <summary>Architecture &amp; contribution</summary>
-
-                            <p>
-                                Contributed to a serverless backend using API
-                                Gateway, Lambda, DynamoDB, S3, and Amazon Bedrock
-                                knowledge bases to support real-time interaction
-                                and retrieval.
-                            </p>
-                        </details>
-
-                    </div>
-                </article>
-
-                <!-- Financial Workflow Analyzer -->
-                <article class="project">
-
-                    <div class="project-visual workflow-visual" aria-hidden="true">
-
-                        <div class="diagram-label">
-                            AGENT-BASED WORKFLOW
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>Data sources</span>
-                            <b>→</b>
-                            <span>Agents</span>
-                        </div>
-
-                        <div class="diagram-row">
-                            <span>Analysis</span>
-                            <b>→</b>
-                            <span>Review</span>
-                        </div>
-
-                    </div>
-
-                    <div class="project-body">
-
-                        <div class="project-meta">
-                            <span>Milvian Group · Internship</span>
-                        </div>
-
-                        <h3>Financial Workflow Analyzer</h3>
-
-                        <p>
-                            Worked on an AI-assisted workflow that connects external
-                            information sources with agent-based analysis and reporting.
-                        </p>
-
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>LangGraph</span>
-                            <span>Bedrock</span>
-                            <span>OAuth 2.0</span>
-                        </div>
-
-                        <details>
-                            <summary>Architecture &amp; contribution</summary>
-
-                            <p>
-                                Contributed to agent workflows and external
-                                application integrations, including document
-                                and email sources, to support financial analysis
-                                and reporting.
-                            </p>
-                        </details>
-
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Professional Experience -->
-        <section class="section" id="experience">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">02 / Career</p>
-                    <h2>Professional experience</h2>
-                </div>
-            </div>
-
-            <div class="timeline">
-
-                <article class="job">
-                    <div>
-                        <p class="eyebrow">Milvian Group</p>
-                        <h3>Solutions Architect Intern</h3>
-                        <p class="muted">Started April 2025</p>
-                    </div>
-
-                    <ul>
-                        <li>
-                            Designed serverless architectures using AWS Lambda,
-                            API Gateway, DynamoDB, and S3.
-                        </li>
-                        <li>
-                            Worked on generative AI applications, retrieval-augmented
-                            generation, and agent workflows.
-                        </li>
-                        <li>
-                            Created technical documentation for integrations and
-                            employee onboarding.
-                        </li>
-                    </ul>
-                </article>
-
-                <article class="job">
-                    <div>
-                        <p class="eyebrow">Mercor · Contract</p>
-                        <h3>Senior Domain Expert</h3>
-                        <p class="muted">Started May 2026</p>
-                    </div>
-
-                    <ul>
-                        <li>
-                            Reviewed AI-generated deliverables for quality and accuracy.
-                        </li>
-                    </ul>
-                </article>
-
-                <article class="job">
-                    <div>
-                        <p class="eyebrow">Discount Tire</p>
-                        <h3>Service Coordinator / Tire Service Technician</h3>
-                        <p class="muted">July 2023 – April 2025</p>
-                    </div>
-
-                    <ul>
-                        <li>
-                            Coordinated service operations and supported technician training.
-                        </li>
-                        <li>
-                            Helped improve team efficiency and service workflow.
-                        </li>
-                    </ul>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section class="section" id="education">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">03 / Education</p>
-                    <h2>Academic background</h2>
-                </div>
-            </div>
-
-            <div class="education-grid">
-
-                <article class="small-card">
-                    <p class="eyebrow">Expected June 2028</p>
-                    <h3>University of Washington</h3>
-                    <p>M.S. Information Management</p>
-                </article>
-
-                <article class="small-card">
-                    <p class="eyebrow">September 2025</p>
-                    <h3>Western Governors University</h3>
-                    <p>B.S. Cloud Computing · AWS Track</p>
-                </article>
-
-                <article class="small-card">
-                    <p class="eyebrow">March 2024</p>
-                    <h3>Renton Technical College</h3>
-                    <p>A.A.S.-T Computer Science</p>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Certifications and Skills -->
-        <section class="section" id="certifications">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">04 / Credentials</p>
-                    <h2>Certifications &amp; skills</h2>
-                </div>
-            </div>
-
-            <div class="credentials-grid">
-
-                <article class="small-card">
-                    <h3>Amazon Web Services</h3>
-
-                    <ul>
-                        <li>Solutions Architect – Associate</li>
-                        <li>Developer – Associate</li>
-                        <li>SysOps Administrator – Associate</li>
-                    </ul>
-                </article>
-
-                <article class="small-card">
-                    <h3>Additional certifications</h3>
-
-                    <ul>
-                        <li>CompTIA Security+, Network+, Cloud+, Project+, A+</li>
-                        <li>Microsoft Azure Fundamentals</li>
-                        <li>LPI Linux Essentials</li>
-                    </ul>
-                </article>
-
-                <article class="small-card skills" id="skills">
-                    <h3>Technical toolkit</h3>
-
-                    <div class="tags">
-                        <span>AWS</span>
-                        <span>Azure</span>
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                        <span>SQL</span>
-                        <span>Docker</span>
-                        <span>GitHub Actions</span>
-                        <span>AWS SAM</span>
-                        <span>CloudFormation</span>
-                        <span>LangChain</span>
-                        <span>LangGraph</span>
-                        <span>RAG</span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer and Live Statistics -->
-    <footer class="container footer">
-
-        <div>
-            <strong>Arman Sahota</strong>
-            <p>Cloud architecture · Seattle, WA</p>
-            <small>© 2026 Arman Sahota</small>
-            <!-- Add verified LinkedIn, GitHub and resume links before publishing. -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Arman Sahota home">
+        <span class="monogram" aria-hidden="true">AS</span>
+        <span>arman<span class="brand-separator">.</span>sahota<span class="brand-separator">_</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+        <button id="theme" aria-label="Switch to light mode" title="Change theme">☀</button>
+      </div>
+      <div class="header-telemetry" aria-label="Live website statistics">
+        <div class="telemetry-stat">
+          <span class="statistic-label">Total views</span>
+          <strong id="visitor-count" aria-live="polite">—</strong>
         </div>
-
-        <div class="live-counter">
-
-            <p class="eyebrow">Live website statistics</p>
-
-            <div class="statistics-grid">
-
-                <div class="statistic">
-                    <span id="visitor-count" aria-live="polite">—</span>
-                    <span class="statistic-label">Total page views</span>
-                </div>
-
-                <div class="statistic">
-                    <span id="active-count" aria-live="polite">—</span>
-                    <span class="statistic-label">Active connections</span>
-                </div>
-
-            </div>
-
-            <p class="connection">
-                <span class="dot" aria-hidden="true"></span>
-                <span id="connection-status" role="status">
-                    Not connected
-                </span>
-            </p>
-
-            <small>
-                Powered by API Gateway WebSockets &amp; DynamoDB Streams
-            </small>
-
+        <div class="telemetry-stat live-stat" title="Active WebSocket connections">
+          <span class="statistic-label"><span class="live-indicator" aria-hidden="true"></span>Live now</span>
+          <strong id="active-count" aria-live="polite">—</strong>
         </div>
+        <div class="connection">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connection-status" role="status">Not connected</span>
+        </div>
+      </div>
+    </nav><div id="progress"></div>
+  </header>
 
-    </footer>
+  <main id="main" class="container">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="prompt" aria-hidden="true">~ /</span> Seattle, Washington · Cloud &amp; AI</p>
+        <h1 id="hero-title">Arman Sahota<span>.</span></h1>
+        <p class="lead">I design cloud infrastructure <br>and build AI applications.</p>
+        <p class="intro">I’m a graduate student at the University of Washington. My projects range from the live counters on this page to a desktop assistant that can interpret images.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore projects ↓</a>
+          <a class="button secondary" href="Arman-Sahota.pdf" download="Arman_Sahota_Resume.pdf">Download résumé ↓</a>
+        </div>
+        <div class="social"><a href="https://github.com/ArmanSahota">GitHub ↗</a><a href="https://www.linkedin.com/in/armansinghsahota/">LinkedIn ↗</a></div>
+      </div>
+      <aside class="profile-card" aria-label="Professional overview">
+        <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>arman@seattle ~ zsh</span><span class="window-braces" aria-hidden="true">~/portfolio</span></div>
+        <div class="profile-content">
+          <a class="portrait-frame profile-link" href="https://www.linkedin.com/in/armansinghsahota" target="_blank" rel="noopener noreferrer" aria-label="Visit Arman Sahota on LinkedIn">
+            <img src="profile.webp" width="400" height="400" alt="Arman Sahota" fetchpriority="high">
+          </a>
+          <div class="term"><b>whoami</b><span>Arman Sahota</span><b>education</b><span>UW · MSIM ’28<br>B.S. Cloud Computing</span></div>
+          <div class="term wide"><b>certifications --aws</b><span>✓ Solutions Architect · Associate<br>✓ Developer · Associate<br>✓ SysOps Administrator · Associate</span><b>status</b><span>Seeking summer 2027 internships<i class="cursor"></i></span></div>
+        </div>
+      </aside>
+    </section>
+    <section class="monitor" aria-label="Site activity">
+      <div><small>WebSocket</small><strong id="ws">Connecting…</strong></div>
+      <div title="Time from opening the socket to the first count message"><small>First count response</small><strong id="elapsed">—</strong></div>
+      <div><small>Last counter update</small><strong id="received">—</strong></div>
+      <a id="build" href="https://github.com/ArmanSahota/cloud-resume-challenge/actions" target="_blank" rel="noopener noreferrer"><small>Last verified deploy</small><strong id="revision">GitHub Actions ↗</strong></a>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="prompt" aria-hidden="true">//</span> Selected work</p><h2 id="projects-title">Featured projects</h2></div>
+        <p>Select a service in a diagram to see what it does.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project featured reveal project-clickable">
+          <a class="diagram-preview" href="diagrams/resume.svg" target="_blank" rel="noopener noreferrer" aria-label="Simulate a visit to the AWS Cloud Resume Challenge">
+            <img src="diagrams/resume.svg" width="1000" height="550" loading="lazy" alt="CloudFront serves S3 files. WebSocket events reach Lambda through API Gateway, and DynamoDB Streams trigger broadcasts.">
+            <span>Simulate a visit →</span>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">Personal project · Live deployment</div>
+            <h3>AWS Cloud Resume Challenge</h3>
+            <p>The counters at the top of this page update over a WebSocket. CloudFront serves the site from a private S3 bucket while Lambda handles visits and connections.</p>
+            <div class="tags"><span>AWS</span><span>Terraform</span><span>DynamoDB Streams</span><span>GitHub Actions</span></div>
+            <details><summary>Read case study</summary><h4>How do you keep two counters accurate across refreshes?</h4><p>The browser remembers a visit for the life of the tab. A new connection can fetch the total without incrementing it.</p><p>I separated page views from active connections so a reconnect can request the current count without adding a visit. Changes in either DynamoDB table trigger a Lambda that sends updates through API Gateway. GitHub Actions runs 15 backend tests before deploying with OIDC.</p><h4>Trade-off and next step</h4><p>Each broadcast scales with the number of connections. At higher traffic I would batch updates and measure how long a counter can lag.</p></details>
+            <a class="project-link" href="https://github.com/ArmanSahota/cloud-resume-challenge" target="_blank" rel="noopener noreferrer" aria-label="View AWS Cloud Resume Challenge on GitHub">View on GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project reveal project-clickable">
+          <a class="diagram-preview" href="diagrams/assistant.svg" target="_blank" rel="noopener noreferrer" aria-label="Explore Live2D AI Desktop Assistant diagram">
+            <img src="diagrams/assistant.svg" width="1000" height="550" loading="lazy" alt="Electron sends prompts over HTTP to Lambda and Bedrock, with separate WebSocket connection handling.">
+            <span>Explore architecture ↗</span>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">Milvian Group · Internship</div>
+            <h3>Live2D AI Desktop Assistant</h3>
+            <p>I helped connect an animated Electron desktop assistant to Claude on Amazon Bedrock for text and image requests.</p>
+            <div class="tags"><span>Electron</span><span>Live2D</span><span>Lambda</span><span>Bedrock</span></div>
+            <details><summary>Read case study</summary><h4>How can an assistant use both an image and a question?</h4><p>A single HTTP request carries the prompt and image. The desktop client renders the character while AWS handles inference.</p><p>The HTTP API routes prompts to Lambda, which can retrieve context from a knowledge base backed by OpenSearch. A separate WebSocket API manages connection IDs in DynamoDB.</p><h4>Trade-off and next step</h4><p>Retrieval adds a network round trip. I would compare answer quality and response times with retrieval enabled and disabled.</p></details>
+            <a class="project-link" href="https://github.com/ArmanSahota/AWS_Live2D_Assistant" target="_blank" rel="noopener noreferrer" aria-label="View Live2D AI Desktop Assistant on GitHub">View on GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project reveal project-clickable">
+          <a class="diagram-preview" href="diagrams/expenses.svg" target="_blank" rel="noopener noreferrer" aria-label="Explore Financial Workflow Analyzer diagram">
+            <img src="diagrams/expenses.svg" width="1000" height="550" loading="lazy" alt="CSV data moves from Google Drive through LangGraph and Claude to a report delivered via Gmail.">
+            <span>Explore architecture ↗</span>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">Milvian Group · Internship</div>
+            <h3>Financial Workflow Analyzer</h3>
+            <p>I worked on a monthly reporting workflow that turns expense records in Google Drive into charts and an emailed summary.</p>
+            <div class="tags"><span>Node.js</span><span>LangGraph</span><span>Bedrock</span><span>MCP</span></div>
+            <details><summary>Read case study</summary><h4>How can a monthly report be reproduced?</h4><p>A graph separates file retrieval, analysis and reporting so each stage has a defined input and output.</p><p>LangGraph coordinates the steps from CSV retrieval to analysis with Claude. MCP tools connect the workflow to Google Drive and Gmail using OAuth.</p><h4>Trade-off and next step</h4><p>A retry could email the same report twice. I would track the month and file version before delivery.</p></details>
+            <a class="project-link" href="https://github.com/ArmanSahota/Poc_Monthly_Financial_Analyzer" target="_blank" rel="noopener noreferrer" aria-label="View Financial Workflow Analyzer on GitHub">View on GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project reveal project-clickable">
+          <a class="diagram-preview" href="diagrams/market.svg" target="_blank" rel="noopener noreferrer" aria-label="Explore Market Analysis &amp; Paper Trading diagram">
+            <img src="diagrams/market.svg" width="1000" height="550" loading="lazy" alt="Market data enters SQLite. The pipeline indexes embeddings in Qdrant and runs a paper trading simulation.">
+            <span>Explore architecture ↗</span>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">Trading simulation</div>
+            <h3>Market Analysis &amp; Paper Trading</h3>
+            <p>I built a Python pipeline to explore market data and news, simulate trades with Alpaca, and chart performance.</p>
+            <div class="tags"><span>Python</span><span>SQLite</span><span>Qdrant</span><span>Alpaca</span></div>
+            <details><summary>Read case study</summary><h4>How can a trading idea be tested without risking money?</h4><p>Paper orders keep simulation separate from live trading. A dashboard makes results easier to inspect.</p><p>SQLite stores market records. The indexing step saves Bedrock embeddings in Qdrant. MCP tools support news and pattern analysis, and Matplotlib plots the simulated trading results.</p><h4>Trade-off and next step</h4><p>Simulated fills can be optimistic. A stronger evaluation would account for fees and slippage.</p></details>
+            <a class="project-link" href="https://github.com/ArmanSahota/StockMarketTrader" target="_blank" rel="noopener noreferrer" aria-label="View Market Analysis &amp; Paper Trading on GitHub">View on GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project reveal project-clickable">
+          <a class="diagram-preview" href="diagrams/food.svg" target="_blank" rel="noopener noreferrer" aria-label="Explore Food Image Classifier diagram">
+            <img src="diagrams/food.svg" width="1000" height="550" loading="lazy" alt="Training images are resized and augmented. A CNN scores ten food classes and selects the highest probability.">
+            <span>Explore architecture ↗</span>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">Machine learning · Coursework</div>
+            <h3>Food Image Classifier</h3>
+            <p>I trained a convolutional neural network to recognize ten types of food and tested it on photos outside the training set.</p>
+            <div class="tags"><span>TensorFlow</span><span>Keras</span><span>Python</span></div>
+            <details><summary>Read case study</summary><h4>Does the classifier work on everyday photos?</h4><p>Testing on personal photos exposed the model to lighting and framing outside the training set.</p><p>I resized images to 224 × 224 pixels and augmented the training set. I used 7,500 training images and 2,500 test images, compared loss curves, and tried predictions on my own photos.</p><h4>Trade-off and next step</h4><p>The model always selects one of ten classes. I would evaluate a confidence threshold for unfamiliar foods.</p></details>
+            <a class="project-link" href="https://github.com/ArmanSahota/CSI226FInal" target="_blank" rel="noopener noreferrer" aria-label="View Food Image Classifier on GitHub">View on GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><div><p class="eyebrow"><span class="prompt" aria-hidden="true">//</span> Career</p><h2 id="experience-title">Professional experience</h2></div></div>
+      <div class="timeline">
+        <article class="job reveal" tabindex="0"><div><p class="eyebrow">Mercor</p><h3>Senior Domain Expert (Contract)</h3><p class="muted">May 2026 – Present · Remote</p></div><ul><li>Evaluate AI-generated Python code and API workflows for correctness and technical accuracy.</li><li>Reproduce failures and test edge cases to identify logic and implementation errors.</li><li>Document evaluation findings and explain the reasoning behind technical corrections.</li></ul></article>
+        <article class="job reveal" tabindex="0"><div><p class="eyebrow">Milvian Group</p><h3>Solutions Architect Intern</h3><p class="muted">April 2025 – May 2026 · Bellevue, WA</p></div><ul><li>Evaluated AWS services for AI applications and documented architecture trade-offs and API integration requirements.</li><li>Contributed to serverless AI applications using Lambda, API Gateway, DynamoDB, and Amazon Bedrock.</li><li>Troubleshot Jira, Slack, and Google Drive integrations; wrote eight guides adopted for onboarding.</li></ul></article>
+        <article class="job reveal" tabindex="0"><div><p class="eyebrow">Discount Tire</p><h3>Marketing Manager / Service Apprentice</h3><p class="muted">July 2023 – April 2025 · Renton, WA</p></div><ul><li>Coordinated five technicians and reorganized service bays, reducing average service time from 25 to 18 minutes.</li><li>Trained 18 technicians on service procedures, safety standards, and customer communication.</li><li>Troubleshot Salesforce devices, printers, workstations, and Wi-Fi to support daily store operations.</li></ul></article>
+      </div>
+    </section>
 
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-heading"><div><p class="eyebrow"><span class="prompt" aria-hidden="true">//</span> Education</p><h2 id="education-title">Academic background</h2></div></div>
+      <div class="education-grid">
+        <article class="small-card reveal"><p class="eyebrow">Expected June 2028</p><h3>University of Washington</h3><p>M.S. Information Management · GPA 3.96/4.0</p></article>
+        <article class="small-card reveal"><p class="eyebrow">September 2025</p><h3>Western Governors University</h3><p>B.S. Cloud Computing · AWS Track</p></article>
+        <article class="small-card reveal"><p class="eyebrow">March 2024</p><h3>Renton Technical College</h3><p>A.A.S.-T Computer Science</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="prompt" aria-hidden="true">//</span> Credentials</p><h2 id="certifications-title">Certifications</h2></div>
+        <p>10 individual certifications spanning cloud architecture, security, networking, project management and Linux.</p>
+      </div>
+      <div class="cert-grid">
+        <a class="cert-card aws reveal" href="https://www.credly.com/badges/9a4f7029-5194-4497-ab2a-d29369c74da5" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png"><span class="issuer-mark">AWS</span><span class="issuer-label">Amazon Web Services</span></div><h3>AWS Certified Solutions Architect – Associate</h3><p>Cloud architecture</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card aws reveal" href="https://www.credly.com/badges/0323e67c-2442-43fd-875a-eeedc2efd03d" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png"><span class="issuer-mark">AWS</span><span class="issuer-label">Amazon Web Services</span></div><h3>AWS Certified Developer – Associate</h3><p>Cloud development</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card aws reveal" href="https://www.credly.com/badges/45e34959-ccd4-4da4-9190-9d18221f0255" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/f0d3fbb9-bfa7-4017-9989-7bde8eaf42b1/image.png"><span class="issuer-mark">AWS</span><span class="issuer-label">Amazon Web Services</span></div><h3>AWS Certified SysOps Administrator – Associate</h3><p>Cloud operations</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card comptia reveal" href="https://www.credly.com/badges/c76aca8f-e4ac-4fa2-8c3f-194c1cd8a4ee" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/80d8a06a-c384-42bf-ad36-db81bce5adce/blob"><span class="issuer-mark">CT</span><span class="issuer-label">CompTIA</span></div><h3>CompTIA Security+</h3><p>Cybersecurity</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card comptia reveal" href="https://www.credly.com/badges/fc8a4b73-b8f4-47e8-b682-23aa39c54b0d" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/c70ba73e-3c8a-46fa-9d60-4a9af94ad662/blob"><span class="issuer-mark">CT</span><span class="issuer-label">CompTIA</span></div><h3>CompTIA Network+</h3><p>Networking</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card comptia reveal" href="https://www.credly.com/badges/df9f3e6b-7673-475f-adc8-74a550b409d4" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/b2e3c623-cc4a-4f0c-8a3b-aa6231e138fe/blob"><span class="issuer-mark">CT</span><span class="issuer-label">CompTIA</span></div><h3>CompTIA Cloud+</h3><p>Cloud infrastructure</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card comptia reveal" href="https://www.credly.com/badges/606b10f8-d1b1-4f3f-8ba5-02bd788ca52d" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/dbc9a5b0-1650-4b8d-a6a6-6dba09d09509/blob"><span class="issuer-mark">CT</span><span class="issuer-label">CompTIA</span></div><h3>CompTIA Project+</h3><p>Project management</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card comptia reveal" href="https://www.credly.com/badges/11d198b8-ec55-439b-a0cd-e9801a88799f" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/f6d62c5d-1e1d-4de6-92ee-8dc8c80b1c7b/blob"><span class="issuer-mark">CT</span><span class="issuer-label">CompTIA</span></div><h3>CompTIA A+</h3><p>IT support</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card microsoft reveal" href="https://learn.microsoft.com/en-us/users/armansahota-3421/credentials/ab3495a80dff106b?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer"><div class="cert-top"><span class="issuer-mark">MS</span><span class="issuer-label">Microsoft</span></div><h3>Microsoft Certified: Azure Fundamentals</h3><p>AZ-900 · Cloud fundamentals</p><span class="credential-link">Verify on Microsoft Learn <span aria-hidden="true">↗</span></span></a>
+        <a class="cert-card lpi reveal" href="https://cs.lpi.org/caf/Xamman/certification/verify/LPI000637057/4yl5x7u4ry" target="_blank" rel="noopener noreferrer"><div class="cert-top"><span class="issuer-mark">LPI</span><span class="issuer-label">Linux Professional Institute</span></div><h3>Linux Essentials</h3><p>Linux fundamentals</p><span class="credential-link">Verify on LPI <span aria-hidden="true">↗</span></span></a>
+      </div>
+
+      <details class="stackable-section"><summary>4 stackable credentials</summary>
+        <div class="section-heading compact-heading">
+          <div><h3>CompTIA stackable credentials</h3><p class="muted">Recognize qualifying combinations of individual certifications.</p></div>
+          <a class="project-link" href="https://www.credly.com/users/arman-sahota.29fdacae/badges/credly" target="_blank" rel="noopener noreferrer">View full Credly wallet <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="cert-grid stackable-grid">
+          <a class="cert-card comptia reveal" href="https://www.credly.com/badges/13b5da5b-c82f-4905-a1ae-495ce09928fd" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/18218ce6-e7d4-4479-9500-b7499645b763/CompTIA_CCAP.png"><span class="issuer-mark">CCAP</span><span class="issuer-label">CompTIA</span></div><h3>Cloud Admin Professional</h3><p>Cloud administration</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+          <a class="cert-card comptia reveal" href="https://www.credly.com/badges/0a0252f1-1c11-462c-bbe0-fcd02046b0a4" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/9f54bf46-dc18-408c-a74e-2637facd1856/CompTIA_CSCP.png"><span class="issuer-mark">CSCP</span><span class="issuer-label">CompTIA</span></div><h3>Secure Cloud Professional</h3><p>Cloud security</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+          <a class="cert-card comptia reveal" href="https://www.credly.com/badges/56d10662-a376-48b1-a575-0ed3ad1d4d9b" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/8090280a-311f-425f-a1cd-a32770b5a444/CompTIA_CSIS.png"><span class="issuer-mark">CSIS</span><span class="issuer-label">CompTIA</span></div><h3>Secure Infrastructure Specialist</h3><p>Infrastructure security</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+          <a class="cert-card comptia reveal" href="https://www.credly.com/badges/a5813ec0-e98d-45b3-a5b3-575c4e8b5cd4" target="_blank" rel="noopener noreferrer"><div class="cert-top"><img class="seal" loading="lazy" referrerpolicy="no-referrer" width="72" height="72" alt="" src="https://images.credly.com/images/7f7657b9-4d1b-4b8d-b5ee-5fdf6d7ccd71/04294_CompTIA_Cert_Badges_Specialist_-_CIOS.png"><span class="issuer-mark">CIOS</span><span class="issuer-label">CompTIA</span></div><h3>IT Operations Specialist</h3><p>IT operations</p><span class="credential-link">Verify on Credly <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </details>
+
+      <div class="skills reveal" id="skills">
+        <div class="section-heading"><div><p class="eyebrow"><span class="prompt" aria-hidden="true">//</span> Skills</p><h2>Technical toolkit</h2></div></div>
+        <div class="skill-grid">
+          <div><h3>Cloud &amp; infrastructure</h3><div class="tags"><span>AWS</span><span>Azure</span><span>Terraform</span><span>AWS SAM</span><span>CloudFormation</span><span>IAM</span><span>Docker</span></div></div>
+          <div><h3>Development &amp; DevOps</h3><div class="tags"><span>Python</span><span>JavaScript</span><span>SQL</span><span>GitHub Actions</span><span>WebSockets</span></div></div>
+          <div><h3>AI &amp; applied data</h3><div class="tags"><span>Bedrock</span><span>LangChain</span><span>LangGraph</span><span>RAG</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="contact">
+      <p class="eyebrow">// Contact</p><h2>Let’s talk about cloud architecture.</h2>
+      <p>I’m looking for summer 2027 internships in solutions architecture and cloud engineering.</p>
+      <a class="button primary" href="https://www.linkedin.com/in/armansinghsahota/">Connect on LinkedIn ↗</a>
+    </section>
+  </main>
+  <dialog id="explorer" aria-labelledby="diagram-title">
+    <div class="tools"><h2 id="diagram-title"></h2><button id="dismiss" aria-label="Close diagram">✕</button></div>
+    <div class="map"><img alt="" width="1000" height="550"><div id="pins"></div></div>
+    <div class="tools"><button id="play">Simulate a visit</button><a id="full" target="_blank" rel="noopener noreferrer">Full size ↗</a></div>
+    <div id="notes" aria-live="polite"><h3></h3><p></p></div>
+    <div class="tools"><button id="back">← Previous</button><span id="step"></span><button id="next">Next →</button></div>
+  </dialog>
+
+  <footer class="container footer">
+    <div><strong>Arman Sahota</strong><p>Cloud architecture · Seattle, WA</p></div>
+    <div><a href="https://github.com/ArmanSahota" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/armansinghsahota" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><p>Live statistics powered by API Gateway WebSockets &amp; DynamoDB Streams</p><small>© 2026 Arman Sahota</small></div>
+  </footer>
 </body>
 </html>

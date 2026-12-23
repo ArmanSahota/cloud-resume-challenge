@@ -1,0 +1,79 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=0.5in,top=0.46in,bottom=0.38in]{geometry}
+\usepackage{enumitem,titlesec}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfo{/Title (Arman Sahota - Cloud Engineering Resume) /Author (Arman Sahota)}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\newcommand{\entry}[4]{\textbf{\normalsize #1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\project}[2]{\textbf{\normalsize #1}\enspace$|$\enspace\textit{#2}\par}
+\newenvironment{points}{\begin{itemize}[leftmargin=14pt,label=$\bullet$,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}
+\begin{document}
+\small
+{\centering
+{\Huge\scshape Arman Sahota\par}\vspace{2pt}
+Renton, WA \enspace$|$\enspace 206-861-9300 \enspace$|$\enspace asahota3@uw.edu\par
+github.com/ArmanSahota \enspace$|$\enspace linkedin.com/in/armansinghsahota\par}
+\section{Technical Skills}
+\textbf{Languages and tools}\enspace Python, JavaScript, TypeScript, SQL, Bash, Git, Linux, Docker, pytest\par
+\textbf{AWS}\enspace Lambda, API Gateway, DynamoDB, S3, CloudFront, IAM, CloudWatch, SNS, EC2, VPC, Bedrock\par
+\textbf{DevOps}\enspace Terraform, AWS SAM, CloudFormation, GitHub Actions, CI/CD, OpenID Connect (OIDC)\par
+\textbf{APIs and AI}\enspace REST, WebSockets, OAuth 2.0, Node.js, LangGraph, retrieval-augmented generation (RAG)\par
+
+\section{Education}
+\entry{University of Washington}{Expected June 2028}{M.S. in Information Management, AI and Data Science \enspace$|$\enspace GPA 3.96/4.0}{Seattle, WA}
+\vspace{3pt}
+\entry{Western Governors University}{September 2025}{B.S. in Cloud Computing, Amazon Web Services Concentration}{Salt Lake City, UT}
+\vspace{3pt}
+\entry{Renton Technical College}{March 2024}{Associate of Applied Science -- Transfer in Computer Science \enspace$|$\enspace GPA 3.97/4.0}{Renton, WA}
+
+\section{Experience}
+\entry{Mercor}{May 2026 -- Present}{Senior Domain Expert (Contract)}{Remote}
+\begin{points}
+\item Evaluate AI-generated Python code and API workflows for correctness and technical accuracy.
+\item Reproduce failures and test edge cases to identify logic and implementation errors.
+\item Document evaluation findings and explain the reasoning behind technical corrections.
+\end{points}
+\vspace{3pt}
+\entry{Milvian Group}{April 2025 -- May 2026}{Solutions Architect Intern}{Bellevue, WA}
+\begin{points}
+\item Evaluated AWS services for AI applications and documented architecture trade-offs and API integration requirements.
+\item Contributed to serverless AI applications using Lambda, API Gateway, DynamoDB, and Amazon Bedrock.
+\item Troubleshot Jira, Slack, and Google Drive integrations; wrote eight guides adopted for onboarding.
+\end{points}
+\vspace{3pt}
+\entry{Discount Tire}{July 2023 -- April 2025}{Marketing Manager / Service Apprentice}{Renton, WA}
+\begin{points}
+\item Coordinated five technicians and reorganized service bays, reducing average service time from 25 to 18 minutes.
+\item Trained 18 technicians on service procedures, safety standards, and customer communication.
+\item Troubleshot Salesforce devices, printers, workstations, and Wi-Fi to support daily store operations.
+\end{points}
+
+\section{Projects}
+\project{AWS Cloud Resume Challenge}{Terraform, Python, JavaScript, GitHub Actions}\vspace{1pt}
+{\small github.com/ArmanSahota/cloud-resume-challenge\par}
+\begin{points}
+\item Served a portfolio from private S3 via CloudFront; imported AWS infrastructure into Terraform for drift detection.
+\item Built real-time visitor and active-connection counters using API Gateway WebSockets, four Lambda functions, and DynamoDB Streams; prevented duplicate refresh counts with session storage.
+\item Automated Lambda and S3 deployments via GitHub Actions and OIDC after 15 unit tests; configured 10 CloudWatch alarms and SNS alerts.
+\end{points}
+\vspace{2pt}
+\project{Live2D AI Desktop Assistant}{Amazon Bedrock, AWS SAM, Python, Electron}
+\begin{points}
+\item Extended an open-source desktop assistant with webcam image analysis using Claude on Bedrock and knowledge base retrieval.
+\item Defined HTTP and WebSocket APIs, four Lambda functions, and two DynamoDB tables in AWS SAM.
+\end{points}
+\vspace{2pt}
+\project{Monthly Financial Analyzer}{Node.js, LangGraph, Amazon Bedrock, OAuth 2.0}
+\begin{points}
+\item Automated expense analysis with LangGraph and Claude, generating charts from Google Drive files and emailing reports via Gmail.
+\end{points}
+
+\section{Certifications}
+\textbf{AWS Certified}\enspace Solutions Architect -- Associate, Developer -- Associate, SysOps Administrator -- Associate\par
+\textbf{CompTIA}\enspace Security+, Network+, Cloud+, A+, Project+ \enspace$|$\enspace \textbf{Microsoft}\enspace Azure Fundamentals \enspace$|$\enspace \textbf{LPI}\enspace Linux Essentials
+\end{document}

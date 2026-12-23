@@ -167,4 +167,8 @@ function connect() {
 
 // Initialize WebSocket connection when the page loads
 
-connect();
+if (typeof location !== "undefined" && (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))) {
+    updateStatus("Local preview", "#94a3b8");
+} else {
+    connect();
+}
