@@ -41,3 +41,22 @@ jobs:
           for key in ("iss", "aud", "sub"):
               print(f"{key}: {claims[key]}")
           PY
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::637088271125:role/cloud-resume-github-deployment-role
+          aws-region: us-west-2
+          role-session-name: github-oidc-check
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Verify S3 access
+        run: aws s3 ls s3://arman-cloud-resume-prod/
+
+      - name: Verify Lambda access
+        run: |
+          aws lambda get-function-configuration \
+            --function-name cloud-resume-visitor \
+            --query FunctionName \
+            --output text
