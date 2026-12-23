@@ -1,5 +1,6 @@
 locals {
   website_origin_id = "arman-cloud-resume-prod.s3.us-west-2.amazonaws.com-mxo94i5c0pu"
+
 }
 
 # Origin Access Control
@@ -19,6 +20,8 @@ resource "aws_cloudfront_distribution" "website" {
   default_root_object = "index.html"
   price_class         = "PriceClass_100"
   http_version        = "http2and3"
+
+  aliases = ["armansahota.com", "www.armansahota.com"]
 
   # Origin configuration
   origin {
@@ -55,8 +58,11 @@ resource "aws_cloudfront_distribution" "website" {
   }
 
   # Default CloudFront HTTPS certificate
+  # Custom HTTPS certificate
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.website.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 
   # Prevent accidental deletion

@@ -348,3 +348,8 @@ import {
   to = aws_budgets_budget.cloud_resume
   id = "637088271125:cloud-resume-monthly-budget"
 }
+
+import {
+  to = aws_route53_zone.website
+  id = "Z073887211OC8F5XZVCJZ"
+}
