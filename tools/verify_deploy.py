@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://drlppvbkykx4i.cloudfront.net"
+SITE = "https://armansahota.com"
 def run(*args):
     return subprocess.check_output(args,cwd=ROOT)
 def get(url):
